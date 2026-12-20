@@ -14,10 +14,11 @@ class StoreLivreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'titre'    => 'required|string|max:255',
-            'auteur'   => 'required|string|max:150',
-            'prix'     => 'required|numeric|min:0',
-            'quantite' => 'required|integer|min:0',
+            'titre'     => 'required|string|max:255',
+            'auteur'    => 'required|string|max:150',
+            'prix'      => 'required|numeric|min:0',
+            'quantite'  => 'required|integer|min:0',
+            'image_url' => 'nullable|url:http,https|max:500',
         ];
     }
 }

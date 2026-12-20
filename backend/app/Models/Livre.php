@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class Livre extends Model
 {
-    protected $fillable = ['titre', 'auteur', 'prix', 'quantite'];
+    protected $fillable = ['titre', 'auteur', 'prix', 'quantite', 'image_url'];
 }
