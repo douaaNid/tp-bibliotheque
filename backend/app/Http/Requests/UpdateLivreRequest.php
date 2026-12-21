@@ -16,10 +16,11 @@ class UpdateLivreRequest extends FormRequest
         $presence = $this->isMethod('PATCH') ? 'sometimes|required' : 'required';
 
         return [
-            'titre'    => $presence . '|string|max:255',
-            'auteur'   => $presence . '|string|max:150',
-            'prix'     => $presence . '|numeric|min:0',
-            'quantite' => $presence . '|integer|min:0',
+            'titre'     => $presence . '|string|max:255',
+            'auteur'    => $presence . '|string|max:150',
+            'prix'      => $presence . '|numeric|min:0',
+            'quantite'  => $presence . '|integer|min:0',
+            'image_url' => 'sometimes|nullable|url:http,https|max:500',
         ];
     }
 }

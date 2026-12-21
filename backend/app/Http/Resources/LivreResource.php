@@ -10,11 +10,12 @@ class LivreResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'       => $this->id,
-            'titre'    => $this->titre,
-            'auteur'   => $this->auteur,
-            'prix'     => (float) $this->prix,
-            'quantite' => $this->quantite,
+            'id'        => $this->id,
+            'titre'     => $this->titre,
+            'auteur'    => $this->auteur,
+            'prix'      => (float) $this->prix,
+            'quantite'  => $this->quantite,
+            'image_url' => $this->image_url,
         ];
     }
 }
