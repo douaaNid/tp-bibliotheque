@@ -1,0 +1,490 @@
+:root {
+  --bois-fonce: #3e2723;
+  --bois: #5d4037;
+  --bois-moyen: #8d6e63;
+  --bois-clair: #d7b99a;
+  --caramel: #c68642;
+  --caramel-fonce: #a86a2d;
+  --beige: #ecdfcc;
+  --beige-fonce: #dcc7a8;
+  --creme: #f5ede3;
+  --papier: #fffaf4;
+  --bs-body-font-family: 'DM Sans', sans-serif;
+}
+
+body {
+  background-color: var(--creme);
+  color: var(--bois-fonce);
+  font-size: 0.95rem;
+}
+
+/* ---------- Navigation ---------- */
+.navbar-bois {
+  background-color: var(--papier);
+  border-bottom: 1px solid var(--bois-clair);
+}
+
+.navbar-bois .navbar-brand {
+  color: var(--bois);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.navbar-bois .nav-link {
+  color: var(--bois);
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.navbar-bois .nav-link:hover {
+  color: var(--caramel-fonce);
+}
+
+.navbar-bois .nav-link.active {
+  color: var(--caramel-fonce);
+  border-bottom: 2px solid var(--caramel);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fffaf4;
+  background-color: var(--bois-fonce);
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  background: url('images/hero.jpg') center 48% / cover no-repeat;
+  filter: brightness(0.58);
+  z-index: 0;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(102, 80, 55, 0.85) 0%,
+    rgba(102, 80, 55, 0.72) 58%,
+    rgba(102, 80, 55, 0.55) 100%);
+  z-index: 1;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-titre {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--papier);
+}
+
+.hero-lignes {
+  color: var(--papier);
+}
+
+.hero .btn-contour-bois {
+  --bs-btn-color: var(--papier);
+  --bs-btn-border-color: var(--papier);
+  --bs-btn-hover-color: var(--bois-fonce);
+  --bs-btn-hover-bg: var(--papier);
+  --bs-btn-hover-border-color: var(--papier);
+}
+
+.hero-label,
+.etiquette {
+  color: var(--caramel-fonce);
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.hero-lignes p {
+  margin: 0 0 0.35rem;
+}
+
+/* ---------- En-tête de page ---------- */
+.entete-page {
+  border-bottom: 1px solid var(--bois-clair);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.titre-page {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--bois);
+  font-weight: 600;
+}
+
+/* ---------- Cartes ---------- */
+.card {
+  background-color: var(--papier);
+  border: 1px solid var(--bois-clair);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.carte-accueil .icone {
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  background-color: var(--caramel);
+  color: var(--bois-fonce);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+/* ---------- Tableau ---------- */
+.entete-tableau {
+  --bs-table-bg: var(--bois);
+  --bs-table-color: #fff;
+  --bs-table-border-color: var(--bois-fonce);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.table {
+  --bs-table-bg: var(--papier);
+  --bs-table-color: var(--bois-fonce);
+  --bs-table-striped-bg: #f3e8dc;
+  --bs-table-striped-color: var(--bois-fonce);
+  --bs-table-hover-bg: #ead9c6;
+  --bs-table-hover-color: var(--bois-fonce);
+  --bs-table-border-color: #e3d2bf;
+}
+
+/* Miniature de couverture (lettre en secours si pas de photo) */
+.miniature {
+  position: relative;
+  width: 44px;
+  height: 60px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: #fff;
+  background: linear-gradient(160deg, var(--caramel), var(--bois));
+}
+
+.miniature img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.apercu-image {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 76px;
+  padding: 0.65rem;
+  border: 1px solid var(--bois-clair);
+  border-radius: 6px;
+  background: var(--creme);
+  color: var(--bois);
+  font-size: 0.85rem;
+}
+
+.apercu-image[hidden],
+.apercu-image-photo[hidden] {
+  display: none;
+}
+
+.apercu-image-photo {
+  width: 52px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+/* ---------- Boutons ---------- */
+.btn {
+  --bs-btn-font-size: 0.85rem;
+  --bs-btn-border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.btn-sm {
+  --bs-btn-font-size: 0.75rem;
+  --bs-btn-border-radius: 2px;
+}
+
+.btn-bois {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--bois);
+  --bs-btn-border-color: var(--bois);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bois-fonce);
+  --bs-btn-hover-border-color: var(--bois-fonce);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--bois-fonce);
+  --bs-btn-active-border-color: var(--bois-fonce);
+  --bs-btn-focus-shadow-rgb: 93, 64, 55;
+}
+
+.btn-caramel {
+  --bs-btn-color: var(--bois-fonce);
+  --bs-btn-bg: var(--caramel);
+  --bs-btn-border-color: var(--caramel);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--caramel-fonce);
+  --bs-btn-hover-border-color: var(--caramel-fonce);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--caramel-fonce);
+  --bs-btn-active-border-color: var(--caramel-fonce);
+  --bs-btn-focus-shadow-rgb: 198, 134, 66;
+}
+
+.btn-beige {
+  --bs-btn-color: var(--bois);
+  --bs-btn-bg: var(--beige);
+  --bs-btn-border-color: var(--beige-fonce);
+  --bs-btn-hover-color: var(--bois-fonce);
+  --bs-btn-hover-bg: var(--beige-fonce);
+  --bs-btn-hover-border-color: var(--beige-fonce);
+  --bs-btn-active-color: var(--bois-fonce);
+  --bs-btn-active-bg: var(--beige-fonce);
+  --bs-btn-active-border-color: var(--beige-fonce);
+  --bs-btn-focus-shadow-rgb: 141, 110, 99;
+}
+
+.btn-contour-bois {
+  --bs-btn-color: var(--bois);
+  --bs-btn-border-color: var(--bois);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--bois);
+  --bs-btn-hover-border-color: var(--bois);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--bois-fonce);
+  --bs-btn-active-border-color: var(--bois-fonce);
+  --bs-btn-focus-shadow-rgb: 93, 64, 55;
+}
+
+.btn-contour-caramel {
+  --bs-btn-color: var(--caramel-fonce);
+  --bs-btn-border-color: var(--caramel);
+  --bs-btn-hover-color: var(--bois-fonce);
+  --bs-btn-hover-bg: var(--caramel);
+  --bs-btn-hover-border-color: var(--caramel);
+  --bs-btn-active-color: var(--bois-fonce);
+  --bs-btn-active-bg: var(--caramel-fonce);
+  --bs-btn-active-border-color: var(--caramel-fonce);
+  --bs-btn-focus-shadow-rgb: 198, 134, 66;
+}
+
+/* ---------- Formulaire / modale ---------- */
+.modal-content {
+  background-color: var(--papier);
+  border: 1px solid var(--bois-clair);
+  border-radius: 10px;
+}
+
+.modal-header {
+  background-color: var(--bois);
+  color: #fff;
+}
+
+.modal-header .btn-close {
+  filter: invert(1);
+}
+
+.form-control:focus {
+  border-color: var(--bois-moyen);
+  box-shadow: 0 0 0 0.25rem rgba(141, 110, 99, 0.25);
+}
+
+/* ---------- Fiche détaillée ---------- */
+.zone-couverture {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  background-color: var(--beige);
+}
+
+.couverture {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 6rem;
+  color: #fff;
+  background: linear-gradient(160deg, var(--caramel), var(--bois) 70%, var(--bois-fonce));
+}
+
+.couverture-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.prix-fiche {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--caramel-fonce);
+}
+
+.badge-stock {
+  font-size: 0.8rem;
+  padding: 0.45em 0.8em;
+  border-radius: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-en-stock {
+  background-color: var(--caramel);
+  color: var(--bois-fonce);
+}
+
+.badge-stock-faible {
+  background-color: var(--beige);
+  color: var(--bois);
+  border: 1px solid var(--beige-fonce);
+}
+
+.badge-rupture {
+  background-color: var(--bois-fonce);
+  color: #fff;
+}
+
+.fiche dt {
+  color: var(--bois-moyen);
+  font-weight: 600;
+}
+
+/* ---------- Aperçu de la photo dans le formulaire ---------- */
+.apercu-image {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem;
+  background-color: var(--beige);
+  border: 1px solid var(--bois-clair);
+  border-radius: 8px;
+}
+
+.apercu-image[hidden] {
+  display: none;
+}
+
+.apercu-image #apercu-image-photo {
+  width: 72px;
+  height: 96px;
+  max-width: 72px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(62, 39, 35, 0.25);
+}
+
+.apercu-image #apercu-image-message {
+  font-size: 0.85rem;
+  color: var(--bois);
+}
+
+
+/* ---------- Pied de page ---------- */
+.pied-page {
+  margin-top: 3rem;
+  padding: 3rem 0 1.25rem;
+  background-color: var(--bois-fonce);
+  color: var(--creme);
+}
+
+.pied-boite {
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(245, 237, 227, 0.22);
+}
+
+.pied-marque {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: var(--papier);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+}
+
+.pied-description {
+  max-width: 28rem;
+  margin-bottom: 0;
+  color: rgba(245, 237, 227, 0.78);
+}
+
+.pied-titre {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #e4b575;
+  margin-bottom: 1rem;
+}
+
+.pied-page ul li {
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.pied-page a {
+  color: var(--creme);
+  text-decoration: none;
+}
+
+.pied-page a:hover {
+  color: #e4b575;
+  text-decoration: underline;
+}
+
+.pied-bas {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  color: rgba(245, 237, 227, 0.68);
+  font-size: 0.8rem;
+}
+
+/* ---------- Fiche : photo entière, sans recadrage ---------- */
+.zone-couverture {
+  min-height: 360px;
+  background-color: var(--beige);
+}
+
+.zone-couverture .couverture-img {
+  object-fit: contain;
+  background-color: var(--beige);
+  padding: 0.75rem;
+}
+
+@media (max-width: 575.98px) {
+  .pied-bas {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+}
