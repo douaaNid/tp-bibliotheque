@@ -1,6 +1,6 @@
 # Bibliothèque : gestion d'un catalogue de livres
 
-Projet réalisé dans le cadre de la formation LST DEV. Il comprend une **API REST** développée avec Laravel et MariaDB, et une **interface Web** en HTML, Bootstrap et JavaScript qui consomme cette API avec `fetch()`.
+Le projet comprend une **API REST** développée avec Laravel et MariaDB, et une **interface Web** en HTML, Bootstrap et JavaScript qui consomme cette API avec `fetch()`.
 
 Réalisé par : NIDBENALI Doaa
 
